@@ -142,7 +142,7 @@ def format_list_reply(title: str, rows: list[dict[str, Any]], score_key: str) ->
         lines.append(
             f"{idx}. <b>{ticker}</b> {rec} — Skor: <b>{fmt_num(r.get(score_key), 1)}</b> | "
             f"Fiyat: {fmt_num(r.get('closing_price'), 2, '₺')} ({fmt_signed_pct(r.get('change_pct'))}) | "
-            f"D1: {fmt_num(r.get('support_1'), 2)} / R1: {fmt_num(r.get('resistance_1'), 2)}"
+            f"D1: {fmt_num(r.get('support_1'), 2)} {fmt_num(r.get('support_2'), 2)}  / R1: {fmt_num(r.get('resistance_1'), 2)} {fmt_num(r.get('resistance_2'), 2)}"
         )
     return "\n".join(lines)
 
